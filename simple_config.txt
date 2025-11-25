@@ -1,0 +1,43 @@
+# ============ CONFIGURACION SIMPLE ============
+
+# Base de datos de ORIGEN (donde lees los datos)
+input_database:
+  host: localhost
+  database: VeroClassifier
+  user: postgres
+  password: your_password_here
+  port: 5432
+
+# Base de datos de SALIDA (donde guardas los resultados) - OPCIONAL
+output_database:
+  enabled: true
+  host: localhost
+  database: VeroClassifier
+  user: postgres
+  password: your_password_here
+  port: 5432
+  table_name: classified_cycles
+
+# Carpetas
+folders:
+  base_path: your_path_here
+
+# Archivos de salida
+save_files:
+  processed: false
+  classified: false
+
+# Configuracion del procesamiento
+processing:
+  samples: 80
+  check_every_seconds: 5
+  min_cycles_to_process: 10
+  max_cycles_per_batch: 50
+
+# Filtros (solo procesar ciclos que cumplan esto)
+filters:
+  trigger: P
+  mode: VCV
+
+# Modelo (archivo en el mismo directorio)
+model_file: best_model.pth
